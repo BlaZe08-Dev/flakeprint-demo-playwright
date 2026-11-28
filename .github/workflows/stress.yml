@@ -15,5 +15,5 @@ jobs:
     with:
       command: ${{ inputs.command }}
       results: ${{ inputs.results }}
-      runs: ${{ inputs.runs }}
+      runs: ${{ fromJSON(inputs.runs) }}   # dispatch inputs arrive as strings
       os: '["ubuntu-latest"]'   # Chromium on Linux keeps it fast; the default also runs Windows and macOS
