@@ -1,0 +1,17 @@
+{
+  "name": "flakeprint-demo-playwright",
+  "version": "1.0.0",
+  "description": "Tiny Shop: a small web app with Playwright e2e tests, some intentionally flaky, to demo Flakeprint",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "playwright test"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  },
+  "private": true
+}

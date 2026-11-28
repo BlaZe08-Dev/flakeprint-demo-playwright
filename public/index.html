@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiny Shop</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Tiny Shop</h1>
+    <button id="theme-toggle" type="button">Dark mode</button>
+    <button id="cart-button" type="button" aria-label="Cart">Cart <span id="cart-count" data-testid="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <label for="search">Search products</label>
+    <input id="search" type="search" placeholder="mug, coffee, tea…" autocomplete="off">
+    <p id="result-count" data-testid="result-count" aria-live="polite"></p>
+    <ul id="products" data-testid="products"></ul>
+    <section id="order-confirmation" data-testid="order-confirmation" hidden>
+      <h2 id="order-title"></h2>
+      <p id="order-receipt"></p>
+    </section>
+  </main>
+
+  <aside id="cart-drawer" data-testid="cart-drawer" aria-label="Your cart">
+    <h2>Your cart</h2>
+    <ul id="cart-items"></ul>
+    <p>Total: <strong id="cart-total" data-testid="cart-total">$0.00</strong></p>
+    <button id="checkout" type="button">Checkout</button>
+    <button id="close-cart" type="button">Close</button>
+  </aside>
+
+  <script src="/app.js"></script>
+</body>
+</html>
