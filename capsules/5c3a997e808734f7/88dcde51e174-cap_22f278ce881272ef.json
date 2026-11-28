@@ -1,0 +1,69 @@
+{
+  "schema": "flakeprint.capsule/v1",
+  "repo": "BlaZe08-Dev/flakeprint-demo-playwright",
+  "testId": "tests/preferences.spec.ts::preferences.spec.ts::new visitors get the light theme",
+  "idHash": "5c3a997e808734f7",
+  "state": "confirmed-flaky",
+  "sha": "88dcde51e174ecd7c84da4daa6a5786c087f1f41",
+  "settingsKey": "s_1389eec04cac",
+  "pattern": "PASS→FAIL→PASS→PASS",
+  "fingerprints": [
+    "fp_4313293dbc70"
+  ],
+  "comparisonMethod": "same-commit-same-settings",
+  "detectorVersion": "flakeprint-detector/0.10.0",
+  "executions": [
+    {
+      "runId": "46196640686",
+      "runAttempt": 1,
+      "jobKey": "j_1389eec04c",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:26:46.372Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196640686",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196640686/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196640686/job/141139214309"
+      }
+    },
+    {
+      "runId": "46196735116",
+      "runAttempt": 1,
+      "jobKey": "j_1389eec04c",
+      "outcome": "failed",
+      "fingerprint": "fp_4313293dbc70",
+      "recordedAt": "2026-11-28T22:28:05.987Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196735116",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196735116/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196735116/job/141139527219"
+      }
+    },
+    {
+      "runId": "46196742567",
+      "runAttempt": 1,
+      "jobKey": "j_1389eec04c",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:27:58.824Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196742567",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196742567/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196742567/job/141139552121"
+      }
+    },
+    {
+      "runId": "46196749767",
+      "runAttempt": 1,
+      "jobKey": "j_1389eec04c",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:28:04.899Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196749767",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196749767/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46196749767/job/141139575263"
+      }
+    }
+  ],
+  "explanation": "Failed in run 46196735116 attempt 1 and passed in run 46196640686 attempt 1 (an independent workflow run) on commit 88dcde5 with identical test settings (s_1389eec04cac). Same code, same settings, different result.",
+  "id": "cap_22f278ce881272ef",
+  "detectedAt": "2026-11-28T22:28:10.832Z"
+}
