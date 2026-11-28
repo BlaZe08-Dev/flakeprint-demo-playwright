@@ -1,0 +1,45 @@
+{
+  "schema": "flakeprint.capsule/v1",
+  "repo": "BlaZe08-Dev/flakeprint-demo-playwright",
+  "testId": "tests/checkout.spec.ts::checkout.spec.ts::checkout shows the order confirmation",
+  "idHash": "e8acf9d5a41ae4a6",
+  "state": "confirmed-flaky",
+  "sha": "1182549cb501494d7676e279fdbd8cd1d591838c",
+  "settingsKey": "s_1389eec04cac",
+  "pattern": "PASS→FAIL",
+  "fingerprints": [
+    "fp_da264dc3c9d3"
+  ],
+  "comparisonMethod": "same-commit-same-settings",
+  "detectorVersion": "flakeprint-detector/0.10.0",
+  "executions": [
+    {
+      "runId": "46197648086",
+      "runAttempt": 1,
+      "jobKey": "j_1389eec04c",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:38:48.271Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46197648086",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46197648086/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46197648086/job/141142392481"
+      }
+    },
+    {
+      "runId": "46197648086",
+      "runAttempt": 2,
+      "jobKey": "j_1389eec04c",
+      "outcome": "failed",
+      "fingerprint": "fp_da264dc3c9d3",
+      "recordedAt": "2026-11-28T22:41:52.297Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46197648086",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46197648086/attempts/2",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-playwright/actions/runs/46197648086/job/141143158556"
+      }
+    }
+  ],
+  "explanation": "Failed in run 46197648086 attempt 2 and passed in run 46197648086 attempt 1 (a re-run attempt of the same workflow run) on commit 1182549 with identical test settings (s_1389eec04cac). Same code, same settings, different result.",
+  "id": "cap_17fbd2178d2d11a3",
+  "detectedAt": "2026-11-28T22:41:54.267Z"
+}
