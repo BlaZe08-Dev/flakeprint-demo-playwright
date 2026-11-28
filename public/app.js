@@ -1,5 +1,7 @@
 // Tiny Shop front end. Plain DOM, no framework.
 const $ = (sel) => document.querySelector(sel);
+const RECEIPT_ROUNDS = 280_000_000;
+const RECEIPT_WORKERS = 8;
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
 // A random id per browser profile, so every test context gets its own server-side cart.
@@ -71,15 +73,25 @@ async function openCart() {
 $('#cart-button').addEventListener('click', openCart);
 $('#close-cart').addEventListener('click', () => $('#cart-drawer').classList.remove('open'));
 
-// Checkout, then build the receipt (a deliberately CPU-heavy step, like a real PDF/barcode render).
-function receiptCode(order) {
+// Checkout, then build the receipt: a CPU-heavy step (like a real PDF/barcode render) split across 8 Web Workers.
+// Fast on a many-core laptop; on a 4-vCPU CI runner the workers queue for CPU and it takes about twice as long.
+const RECEIPT_WORKER = URL.createObjectURL(new Blob([`onmessage = (e) => {
+  const seed = e.data;
   let h = 2166136261;
-  for (let i = 0; i < 400_000_000; i++) h = Math.imul(h ^ (i + order.id), 16777619) >>> 0;
-  return h.toString(16).toUpperCase();
+  for (let i = 0; i < ${RECEIPT_ROUNDS}; i++) h = Math.imul(h ^ (i + seed), 16777619) >>> 0;
+  postMessage(h);
+};`], { type: 'text/javascript' }));
+function receiptCode(order) {
+  const parts = Array.from({ length: RECEIPT_WORKERS }, (_, n) => new Promise((resolve) => {
+    const w = new Worker(RECEIPT_WORKER);
+    w.onmessage = (e) => { w.terminate(); resolve(e.data); };
+    w.postMessage(order.id * RECEIPT_WORKERS + n);
+  }));
+  return Promise.all(parts).then((hs) => hs.map((h) => h.toString(16).toUpperCase()).join('-'));
 }
 $('#checkout').addEventListener('click', async () => {
   const order = await api('/api/checkout', { method: 'POST' });
-  const code = receiptCode(order);
+  const code = await receiptCode(order);
   $('#cart-drawer').classList.remove('open');
   setCount(0);
   $('#order-title').textContent = `Order #${order.id} confirmed`;
