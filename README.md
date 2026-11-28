@@ -10,13 +10,13 @@ Each one is marked in the code with `// FLAKY (demo): <cause>` and a comment wit
 
 | Test | File | Cause | Fails | Correct fix |
 |---|---|---|---|---|
-| search narrows the list to matching products | `tests/search.spec.ts` | Fixed `waitForTimeout(750)` racing a UI update that takes variable time (200 ms debounce + 150–650 ms API latency) | ~RATE_SEARCH | Drop the sleep; `await expect(page.getByTestId('product')).toHaveCount(2)` |
-| cart drawer slides fully into view | `tests/cart.spec.ts` | Reads the drawer's position after a 250 ms sleep, while its 150 ms CSS slide-in (started after a 20–200 ms fetch) may still be running | ~RATE_DRAWER | Wait for the end state: `await expect(drawer).toBeInViewport({ ratio: 1 })`, or `reducedMotion: 'reduce'` and no transitions in tests |
-| cart survives a page reload | `tests/cart.spec.ts` | Network-response race: the badge updates optimistically, the test reloads before `POST /api/cart` answers (about 1 in 4 takes 0.6–1.2 s) | ~RATE_RELOAD | `Promise.all([page.waitForResponse(r => r.url().endsWith('/api/cart') && r.request().method() === 'POST'), addButton.click()])` before reloading |
-| new visitors get the light theme | `tests/preferences.spec.ts` | Test order / shared storage state: another test re-saves the shared `storageState` file with `theme=dark` in `localStorage`; whether this test's context is created before or after that save depends on parallel scheduling | ~RATE_PREFS | Never write a shared storage-state file from a test; give this test a fresh state: `test.use({ storageState: { cookies: [], origins: [] } })` |
-| checkout shows the order confirmation | `tests/checkout.spec.ts` | CI-only slowness: a 1.5 s assertion timeout tuned on a fast laptop; API latency plus a CPU-bound receipt step goes over it on slower CI runners (passes locally) | ~RATE_CHECKOUT | Don't hand-tune timeouts per machine: use the default `expect` timeout (or set it per environment in the config) |
+| search narrows the list to matching products | `tests/search.spec.ts` | Fixed `waitForTimeout(750)` racing a UI update that takes variable time (200 ms debounce + 150–650 ms API latency) | 15% (2/13) | Drop the sleep; `await expect(page.getByTestId('product')).toHaveCount(2)` |
+| cart drawer slides fully into view | `tests/cart.spec.ts` | Reads the drawer's position after a 250 ms sleep, while its 150 ms CSS slide-in (started after a 20–200 ms fetch) may still be running | 23% (3/13) | Wait for the end state: `await expect(drawer).toBeInViewport({ ratio: 1 })`, or `reducedMotion: 'reduce'` and no transitions in tests |
+| cart survives a page reload | `tests/cart.spec.ts` | Network-response race: the badge updates optimistically, the test reloads before `POST /api/cart` answers (about 1 in 4 takes 0.6–1.2 s) | 23% (3/13) | `Promise.all([page.waitForResponse(r => r.url().endsWith('/api/cart') && r.request().method() === 'POST'), addButton.click()])` before reloading |
+| new visitors get the light theme | `tests/preferences.spec.ts` | Test order / shared storage state: another test re-saves the shared `storageState` file with `theme=dark` in `localStorage`; whether this test's context is created before or after that save depends on parallel scheduling | 15% (2/13) | Never write a shared storage-state file from a test; give this test a fresh state: `test.use({ storageState: { cookies: [], origins: [] } })` |
+| checkout shows the order confirmation | `tests/checkout.spec.ts` | CI-only slowness: a 1.5 s assertion timeout tuned on a fast laptop; API latency plus a CPU-bound receipt step goes over it on slower CI runners (passes locally) | 50% (5/10) before a retune to ~25% | Don't hand-tune timeouts per machine: use the default `expect` timeout (or set it per environment in the config) |
 
-"Fails" is the share of CI runs on GitHub's `ubuntu-latest` in which the test failed, measured on this repo's history. The rest of the suite passes every time.
+"Fails" is the share of CI attempts on GitHub's `ubuntu-latest` in which the test failed, from this repo's first 13 attempts (the checkout test was retuned after them to aim for ~25%). The other 9 tests passed every time. Locally the first four flip at similar rates; the checkout test should pass, since it only runs out of time on 4-vCPU runners.
 
 ## Run it locally
 
@@ -34,7 +34,7 @@ To see Flakeprint's verdict locally, run the suite several times with the Flakep
 node flakeprint.mjs stress --runtime local --runs 5 --env TZ=UTC --results 'reports/junit*.xml' -- node node_modules/@playwright/test/cli.js test
 ```
 
-(Call Playwright's CLI by path here: `stress` copies the folder for each run, and the copied `node_modules/.bin` links still point at the original folder.)
+(Call Playwright's CLI by path here: `stress` copies the folder for each run, and the copied `node_modules/.bin` links still point at the original folder. On CI, `stress.yml` uses `npm run test:stress`, which installs into each fresh copy.)
 
 ## How Flakeprint shows them
 

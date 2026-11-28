@@ -1,11 +1,13 @@
 # Run the suite N times per environment with `flakeprint stress` (Flakeprint's reusable stress workflow).
 # The dashboard's "Run stress" button dispatches this file with `runs`.
+# Each run is a fresh copy of the checkout, so `npm run test:stress` installs dependencies and Chromium first.
+# The reusable workflow pastes `command` into a shell line unquoted, so `&&` must live in the npm script.
 name: stress
 on:
   workflow_dispatch:
     inputs:
       runs: { type: number, default: 5, description: Runs per environment }
-      command: { type: string, default: 'npm ci && npx playwright install chromium && npx playwright test', description: Test command }
+      command: { type: string, default: 'npm run test:stress', description: Test command (one command, no shell operators) }
       results: { type: string, default: '**/junit*.xml', description: Report glob }
 permissions:
   contents: read

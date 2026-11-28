@@ -1,6 +1,6 @@
 // Tiny Shop front end. Plain DOM, no framework.
 const $ = (sel) => document.querySelector(sel);
-const RECEIPT_ROUNDS = 280_000_000;
+const RECEIPT_ROUNDS = 230_000_000;
 const RECEIPT_WORKERS = 8;
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
